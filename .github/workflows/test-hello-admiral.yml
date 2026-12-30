@@ -1,0 +1,30 @@
+name: Test hello_admiral
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [practice_hello_admiral]
+
+jobs:
+  test-hello-admiral:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::testthat, any::cli
+
+      - name: Run hello_admiral unit tests
+        run: |
+          Rscript -e '
+            library(testthat)
+            library(cli)
+            source("R/hello_admiral.R")
+            test_file("tests/testthat/test-hello_admiral.R", stop_on_failure = TRUE)
+          '

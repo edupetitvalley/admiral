@@ -148,6 +148,7 @@ export(get_not_mapped)
 export(get_one_to_many_dataset)
 export(get_summary_records)
 export(get_vars_query)
+export(hello_admiral)
 export(impute_dtc_dt)
 export(impute_dtc_dtm)
 export(lastalive_censor)
@@ -173,6 +174,7 @@ importFrom(cli,
   cli_abort,
   cli_bullets,
   cli_div,
+  cli_form,
   cli_inform,
   cli_rule,
   cli_text,
